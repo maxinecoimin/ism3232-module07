@@ -6,6 +6,13 @@ CREATE TABLE IF NOT EXISTS accounts (
     account_name   TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS change_requests (
+    number      INTEGER PRIMARY KEY AUTOINCREMENT,
+    invoice_number TEXT NOT NULL,
+    new_paid_date  DATE NOT NULL,
+    status      TEXT NOT NULL DEFAULT 'waiting'
+);
+
 CREATE TABLE IF NOT EXISTS claim_invoices (
     invoice_number TEXT PRIMARY KEY,
     account_number TEXT NOT NULL,
