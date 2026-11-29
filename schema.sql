@@ -1,139 +1,45 @@
 -- schema.sql
--- Bibberty Insurance: Accounts and Claim Invoices for 2026.
+-- BabyCakes Books: orders, products, and changes waiting for staff.
 
-CREATE TABLE IF NOT EXISTS accounts (
-    account_number TEXT PRIMARY KEY,
-    account_name   TEXT NOT NULL
+CREATE TABLE IF NOT EXISTS orders (
+    order_id TEXT PRIMARY KEY,
+    customer TEXT NOT NULL,
+    item     TEXT NOT NULL,
+    status   TEXT NOT NULL,
+    address  TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS products (
+    name  TEXT PRIMARY KEY,
+    price REAL NOT NULL,
+    stock INTEGER NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS change_requests (
     number      INTEGER PRIMARY KEY AUTOINCREMENT,
-    invoice_number TEXT NOT NULL,
-    new_paid_date  DATE NOT NULL,
+    order_id    TEXT NOT NULL,
+    new_address TEXT NOT NULL,
     status      TEXT NOT NULL DEFAULT 'waiting'
 );
 
-CREATE TABLE IF NOT EXISTS claim_invoices (
-    invoice_number TEXT PRIMARY KEY,
-    account_number TEXT NOT NULL,
-    due_date       DATE NOT NULL, -- Always the 1st of the month in 2026
-    invoice_amount REAL NOT NULL,
-    paid_date      DATE,          -- Can be before or after the due_date
-    FOREIGN KEY (account_number) REFERENCES accounts(account_number)
-);
+INSERT OR IGNORE INTO orders (order_id, customer, item, status, address) VALUES
+    ('A100', 'Amy Adams', 'The Hunger Games', 'shipped', '14 Bay Road'),
+    ('A101', 'Brianna Brown', 'Pride and Prejudice', 'processing', '3 Gull Lane'),
+    ('A102', 'Carmelle Collins', 'To Kill a Mockingbird', 'delivered', '88 Pier Street'),
+    ('A103', 'Devi Daniels', 'The Book Thief', 'processing', '21 Harbor Way'),
+    ('A104', 'Eva Enriquez', 'Twilight', 'shipped', '7 Dune Court'),
+    ('A105', 'Francia Fernandez', 'Maximum Ride', 'delivered', '40 Tide Street'),
+    ('A106', 'Gina Gonzalez', 'The Hunger Games', 'processing', '12 Bay Road'),
+    ('A107', 'Hannah Harris', 'Pride and Prejudice', 'shipped', '5 Gull Lane'),
+    ('A108', 'Isabel Ingram', 'To Kill a Mockingbird', 'delivered', '90 Pier Street'),
+    ('A109', 'Jasmine Johnson', 'The Book Thief', 'processing', '23 Harbor Way'),
+    ('A110', 'Kaitlyn King', 'Twilight', 'shipped', '9 Dune Court'),
+    ('A111', 'Lila Lopez', 'Maximum Ride', 'delivered', '42 Tide Street');
 
-INSERT OR IGNORE INTO accounts (account_number, account_name) VALUES
-    ('1-482910', 'Pinkwater LLC'),
-    ('1-395720', 'Blue Ridge Productions'),
-    ('1-847193', 'Angelstone Properties'),
-    ('1-209485', 'Mariposa Co.'),
-    ('1-638201', 'Evergreen Retail'),
-    ('1-918374', 'Vineware'),
-    ('1-572048', 'Crystal Tech Solutions'),
-    ('1-104938', 'Rose Shack LLC'),
-    ('1-762915', 'Sunshine Consulting'),
-    ('1-450182', 'Jupiter Aerospace');
-
-
--- Account 1-482910 (Pinkwater LLC)
-INSERT OR IGNORE INTO claim_invoices (invoice_number, account_number, due_date, invoice_amount, paid_date) VALUES
-    ('01000', '1-482910', '2026-01-01', 12500.00, '2026-01-10'),
-    ('01001', '1-482910', '2026-02-01', 14520.50, '2026-01-15'),
-    ('01002', '1-482910', '2026-03-01', 8900.00, '2026-02-10'),
-    ('01003', '1-482910', '2026-05-01', 12300.75, '2026-03-25'),
-    ('01004', '1-482910', '2026-06-01', 5500.00, '2026-05-29'),
-    ('01005', '1-482910', '2026-08-01', 22000.00, '2026-09-15'),
-    ('01006', '1-482910', '2026-10-01', 16750.25, '2026-10-20'),
-    ('01007', '1-482910', '2026-11-01', 9800.00, '2026-12-31'), 
-
--- Account 1-395720 (Blue Ridge Productions)
-INSERT OR IGNORE INTO claim_invoices (invoice_number, account_number, due_date, invoice_amount, paid_date) VALUES
-    ('01008', '1-395720', '2026-01-01', 3450.00, '2026-02-05'),
-    ('01009', '1-395720', '2026-03-01', 11200.00, '2026-03-28'),
-    ('01010', '1-395720', '2026-04-01', 7850.50, '2026-05-01'),
-    ('01011', '1-395720', '2026-05-01', 9200.00, '2026-05-15'),
-    ('01012', '1-395720', '2026-07-01', 4300.00, '2026-06-28'),
-    ('01013', '1-395720', '2026-09-01', 15800.00, '2026-10-15'),
-    ('01014', '1-395720', '2026-12-01', 21400.00, '2026-11-22');
-
--- Account 1-847193 (Angelstone Properties)
-INSERT OR IGNORE INTO claim_invoices (invoice_number, account_number, due_date, invoice_amount, paid_date) VALUES
-    ('01015', '1-847193', '2026-02-01', 5670.25, '2026-03-10'),
-    ('01016', '1-847193', '2026-03-01', 8900.00, '2026-04-15'),
-    ('01017', '1-847193', '2026-05-01', 12000.00, '2026-05-20'),
-    ('01018', '1-847193', '2026-06-01', 4500.00, '2026-07-01'),
-    ('01019', '1-847193', '2026-08-01', 18750.00, '2026-09-25'),
-    ('01020', '1-847193', '2026-10-01', 6400.00, '2026-10-10'),
-    ('01021', '1-847193', '2026-11-01', 25000.00, '2026-11-28');
-
--- Account 1-209485 (Mariposa Co.)
-INSERT OR IGNORE INTO claim_invoices (invoice_number, account_number, due_date, invoice_amount, paid_date) VALUES
-    ('01022', '1-209485', '2026-01-01', 15000.00, '2026-02-25'),
-    ('01023', '1-209485', '2026-02-01', 8250.50, '2026-03-15'),
-    ('01024', '1-209485', '2026-04-01', 3150.00, '2026-04-15'),
-    ('01025', '1-209485', '2026-06-01', 9200.00, '2026-06-05'),
-    ('01026', '1-209485', '2026-07-01', 14000.00, '2026-08-28'),
-    ('01027', '1-209485', '2026-09-01', 6500.00, '2026-10-10'),
-    ('01028', '1-209485', '2026-10-01', 19800.00, '2026-11-30'),
-
--- Account 1-638201 (Evergreen Retail)
-INSERT OR IGNORE INTO claim_invoices (invoice_number, account_number, due_date, invoice_amount, paid_date) VALUES
-    ('01029', '1-638201', '2026-03-01', 4200.00, '2026-03-20'),
-    ('01030', '1-638201', '2026-04-01', 6800.50, '2026-04-05'),
-    ('01031', '1-638201', '2026-05-01', 12500.00, '2026-06-30'),
-    ('01032', '1-638201', '2026-07-01', 3400.00, '2026-08-14'),
-    ('01033', '1-638201', '2026-08-01', 9500.00, '2026-09-28'),
-    ('01034', '1-638201', '2026-11-01', 11000.00, '2026-11-15'),
-    ('01035', '1-638201', '2026-12-01', 16200.00, '2026-12-25'),
-
--- Account 1-918374 (Vineware)
-INSERT OR IGNORE INTO claim_invoices (invoice_number, account_number, due_date, invoice_amount, paid_date) VALUES
-    ('01036', '1-918374', '2026-01-01', 25000.00, '2026-01-10'),
-    ('01037', '1-918374', '2026-02-01', 11500.00, '2026-02-28'),
-    ('01038', '1-918374', '2026-04-01', 8200.00, '2026-05-20'),
-    ('01039', '1-918374', '2026-05-01', 14500.00, '2026-06-25'),
-    ('01040', '1-918374', '2026-06-01', 31000.00, '2026-05-29'),
-    ('01041', '1-918374', '2026-09-01', 6800.00, '2026-10-31'), 
-    ('01042', '1-918374', '2026-10-01', 9500.00, '2026-10-20'),
-
--- Account 1-572048 (Crystal Tech Solutions)
-INSERT OR IGNORE INTO claim_invoices (invoice_number, account_number, due_date, invoice_amount, paid_date) VALUES
-    ('01043', '1-572048', '2026-01-01', 5000.00, '2026-02-10'),
-    ('01044', '1-572048', '2026-03-01', 7550.50, '2026-04-01'),
-    ('01045', '1-572048', '2026-05-01', 11000.00, '2026-05-28'),
-    ('01046', '1-572048', '2026-07-01', 14800.00, '2026-07-15'),
-    ('01047', '1-572048', '2026-08-01', 3200.00, '2026-09-15'),
-    ('01048', '1-572048', '2026-10-01', 9800.00, '2026-11-20'),
-    ('01049', '1-572048', '2026-12-01', 18500.00, '2026-12-15'),
-
--- Account 1-104938 (Rose Shack LLC)
-INSERT OR IGNORE INTO claim_invoices (invoice_number, account_number, due_date, invoice_amount, paid_date) VALUES
-    ('01050', '1-104938', '2026-02-01', 16500.00, '2026-03-15'),
-    ('01051', '1-104938', '2026-03-01', 8400.00, '2026-04-25'),
-    ('01052', '1-104938', '2026-04-01', 21000.00, '2026-05-10'),
-    ('01053', '1-104938', '2026-06-01', 5600.00, '2026-07-30'),
-    ('01054', '1-104938', '2026-08-01', 12500.00, '2026-08-15'),
-    ('01055', '1-104938', '2026-09-01', 7200.00, '2026-10-20'),
-    ('01056', '1-104938', '2026-11-01', 19000.00, '2026-11-28'),
-
--- Account 1-762915 (Sunshine Consulting)
-INSERT OR IGNORE INTO claim_invoices (invoice_number, account_number, due_date, invoice_amount, paid_date) VALUES
-    ('01057', '1-762915', '2026-01-01', 6900.00, '2026-02-15'),
-    ('01058', '1-762915', '2026-02-01', 11000.00, '2026-03-20'),
-    ('01059', '1-762915', '2026-05-01', 4500.00, '2026-05-29'),
-    ('01060', '1-762915', '2026-07-01', 13500.00, '2026-08-15'),
-    ('01061', '1-762915', '2026-08-01', 8900.00, '2026-09-10'),
-    ('01062', '1-762915', '2026-10-01', 21000.00, '2026-11-30'),
-    ('01063', '1-762915', '2026-11-01', 5800.00, '2026-12-10'),
-    ('01064', '1-762915', '2026-12-01', 3800.00, '2026-12-10');
-
--- Account 1-450182 (Jupiter Aerospace)
-INSERT OR IGNORE INTO claim_invoices (invoice_number, account_number, due_date, invoice_amount, paid_date) VALUES
-    ('01065', '1-450182', '2026-03-01', 28500.00, '2026-04-10'),
-    ('01066', '1-450182', '2026-04-01', 12500.00, '2026-05-20'),
-    ('01067', '1-450182', '2026-06-01', 9800.00, '2026-07-30'),
-    ('01068', '1-450182', '2026-07-01', 15300.00, '2026-08-15'),
-    ('01069', '1-450182', '2026-08-01', 6400.00, '2026-09-25'),
-    ('01070', '1-450182', '2026-10-01', 11200.00, '2026-10-10'),
-    ('01071', '1-450182', '2026-11-01', 19800.00, '2026-12-01');
-    ('01072', '1-450182', '2026-12-01', 7500.00, '2026-12-01');
+INSERT OR IGNORE INTO products (name, price, stock) VALUES
+    ('The Hunger Games', 19.00, 12),
+    ('Pride and Prejudice', 15.00, 2),
+    ('To Kill a Mockingbird', 16.00, 5),
+    ('The Book Thief', 10.00, 8),
+    ('Twilight', 18.00, 30),
+    ('Maximum Ride', 12.00, 0);
