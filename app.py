@@ -37,7 +37,14 @@ def show(text):
 
 # --- SIDEBAR & SETUP ---
 create_tables(DB_FILE)
-st.title("BabyCakes Books")
+col1, col2 = st.columns([1, 4])
+
+with col1:
+    st.image("BCB Books Logo.png", width=100)
+    with col2:
+        st.markdown(
+            "<h1 style='margin-top: 10px;'>BabyCakes Books</h1>", unsafe_allow_html=True
+        )
 choice = st.sidebar.radio("Model", [COURSE_MODEL, KEYWORDS_ONLY])
 st.sidebar.caption(
     "If Ollama is not running, the keyword rules answer instead. "
