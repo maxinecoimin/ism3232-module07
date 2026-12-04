@@ -105,3 +105,36 @@ def test_reject_changes_nothing_and_cannot_be_approved_later(tmp_path):
 
     # The waiting list should be empty
     assert database.waiting_requests(db_file) == []
+
+
+def test_status_report_counts_orders(tmp_path):
+    """The report should count the sample orders by status correctly."""
+    db_file = make_db(tmp_path)
+    report = database.status_report(db_file)
+
+    # Your schema has 12 orders: 4 shipped, 4 processing, 4 delivered
+    assert report == [
+        {"status": "delivered", "orders": 4},
+        {"status": "processing", "orders": 4},
+        {"status": "shipped", "orders": 4},
+    ]
+
+
+def test_restock(tmp_path):
+    """The edit should change the stock of the chosen product."""
+    db_file = make_db(tmp_path)
+
+    # Twilight starts with 30 in stock (from schema.sql)
+    database.restock(db_file, "Twilight", 15)
+    assert database.find_product(db_file, "Twilight")["stock"] == 15
+
+
+def test_restock_leaves_other_rows_alone(tmp_path):
+    """The edit should not affect the stock of other products."""
+    db_file = make_db(tmp_path)
+
+    # Restock Twilight
+    database.restock(db_file, "Twilight", 15)
+
+    # Check that Maximum Ride is still 0 (from schema.sql)
+    assert database.find_product(db_file, "Maximum Ride")["stock"] == 0
