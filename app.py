@@ -3,6 +3,58 @@
 
 import streamlit as st
 
+st.set_page_config(page_title="BabyCakes Books", page_icon="🧁", layout="wide")
+
+st.markdown(
+    """
+<style>
+    /* Import a cute rounded font */
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap');
+
+    /* Change the main font */
+    html, body, [class*="css"] {
+        font-family: 'Quicksand', sans-serif;
+    }
+
+    /* Soft pink background */
+    .stApp {
+        background-color: #FFF0F5; /* Lavender Blush */
+    }
+
+    /* Make the sidebar a slightly darker pink */
+    [data-testid="stSidebar"] {
+        background-color: #FFE4E1; /* Misty Rose */
+    }
+
+    /* Style the buttons to be rounded and pink */
+    .stButton>button {
+        background-color: #FF69B4; /* Hot Pink */
+        color: white;
+        border-radius: 20px;
+        border: none;
+        padding: 10px 24px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+    
+    .stButton>button:hover {
+        background-color: #FF1493; /* Deep Pink */
+        color: white;
+    }
+
+    /* Style the chat messages */
+    [data-testid="stChatMessage"] {
+        background-color: #FFFAFA; /* Snow */
+        border-radius: 15px;
+        padding: 10px;
+        margin-bottom: 10px;
+        box-shadow: 0px 4px 6px rgba(255, 182, 193, 0.2);
+    }
+</style>
+""",
+    unsafe_allow_html=True,
+)
+
 from agent import SupportChatbot
 from database import (
     all_orders,
@@ -59,7 +111,7 @@ bot = st.session_state.bot
 bot.model = make_model(choice)
 
 # --- TABS ---
-chat_tab, staff_tab = st.tabs(["Chat", "Staff"])
+chat_tab, staff_tab = st.tabs(["💬 Chat with Coco", "📚 Team Dashboard"])
 
 # --- CHAT TAB ---
 with chat_tab:
